@@ -7,6 +7,10 @@ import (
 )
 
 func SetupRoutes(app *fiber.App) {
-	app.Get("/", controllers.HealthCheck)
+	// API Routes
+	app.Get("/api/health", controllers.HealthCheck)
 	app.Post("/api/remove-password", controllers.RemovePDFPassword)
+
+	// Serve Static Frontend Application
+	app.Static("/", "./frontend")
 }
